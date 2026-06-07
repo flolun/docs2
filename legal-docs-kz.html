@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Юридические документы — Казахстан</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/tabler-icons.min.css">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg2: #f8f8f7;
+    --bg3: #f1f0eb;
+    --text: #1a1a1a;
+    --text2: #6b6b6b;
+    --text3: #9b9b9b;
+    --border: rgba(0,0,0,0.12);
+    --border2: rgba(0,0,0,0.22);
+    --info-bg: #e6f1fb;
+    --info-text: #185fa5;
+    --info-border: #b5d4f4;
+    --warn-bg: #faeeda;
+    --warn-text: #854f0b;
+    --success-bg: #eaf3de;
+    --success-text: #3b6d11;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e1e1e;
+      --bg2: #2a2a2a;
+      --bg3: #333333;
+      --text: #f0f0f0;
+      --text2: #aaaaaa;
+      --text3: #777777;
+      --border: rgba(255,255,255,0.12);
+      --border2: rgba(255,255,255,0.22);
+      --info-bg: #0c2d4a;
+      --info-text: #85b7eb;
+      --info-border: #185fa5;
+      --warn-bg: #3d2a00;
+      --warn-text: #fac775;
+      --success-bg: #1a2e0a;
+      --success-text: #97c459;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg3); color: var(--text); min-height: 100vh; }
+
+  .header { background: var(--bg); border-bottom: 0.5px solid var(--border); padding: 14px 24px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 100; }
+  .header-icon { width: 36px; height: 36px; background: var(--info-bg); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; }
+  .header-icon i { font-size: 20px; color: var(--info-text); }
+  .header-title { font-size: 16px; font-weight: 500; }
+  .header-sub { font-size: 12px; color: var(--text2); }
+
+  .container { max-width: 760px; margin: 0 auto; padding: 24px 16px; }
+
+  .tabs { display: flex; background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 4px; margin-bottom: 20px; gap: 4px; }
+  .tab { flex: 1; padding: 8px 12px; font-size: 13px; cursor: pointer; border-radius: var(--radius); color: var(--text2); display: flex; align-items: center; justify-content: center; gap: 6px; transition: all .15s; border: none; background: none; }
+  .tab.active { background: var(--bg3); color: var(--text); font-weight: 500; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; }
+
+  .steps { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+  .step { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text3); }
+  .step.active { color: var(--text); font-weight: 500; }
+  .step.done { color: var(--success-text); }
+  .step-num { width: 24px; height: 24px; border-radius: 50%; border: 0.5px solid var(--border2); display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; background: var(--bg); }
+  .step.active .step-num { border-color: var(--info-text); color: var(--info-text); }
+  .step.done .step-num { background: var(--success-bg); border-color: var(--success-text); color: var(--success-text); }
+  .step-sep { color: var(--border2); }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .section-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 12px; }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .field-grid.full { grid-template-columns: 1fr; }
+  @media(max-width:520px){ .field-grid { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; color: var(--text2); }
+  .field input, .field select, .field textarea {
+    font-size: 14px; padding: 8px 10px; border: 0.5px solid var(--border2);
+    border-radius: var(--radius); background: var(--bg); color: var(--text);
+    outline: none; transition: border-color .15s; font-family: inherit;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--info-text); }
+  .field textarea { resize: vertical; min-height: 70px; }
+
+  .doc-types { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-bottom: 16px; }
+  @media(max-width:520px){ .doc-types { grid-template-columns: 1fr; } }
+  .doc-type { border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 12px 14px; cursor: pointer; transition: all .15s; background: var(--bg); }
+  .doc-type:hover { border-color: var(--border2); }
+  .doc-type.selected { border: 1.5px solid var(--info-text); background: var(--info-bg); }
+  .doc-type-icon { font-size: 22px; margin-bottom: 6px; color: var(--text2); }
+  .doc-type.selected .doc-type-icon { color: var(--info-text); }
+  .doc-type-title { font-size: 14px; font-weight: 500; }
+  .doc-type-sub { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+  .result-card { border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px; margin-bottom: 10px; cursor: pointer; transition: border-color .15s; background: var(--bg); }
+  .result-card:hover { border-color: var(--border2); }
+  .result-card.selected { border: 1.5px solid var(--info-text); background: var(--info-bg); }
+  .result-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .result-meta { font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px; background: var(--info-bg); color: var(--info-text); border: 0.5px solid var(--info-border); }
+
+  .doc-editor {
+    font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.85;
+    border: 0.5px solid var(--border); border-radius: var(--radius);
+    padding: 16px; min-height: 400px; white-space: pre-wrap;
+    outline: none; color: var(--text); background: var(--bg);
+    width: 100%;
+  }
+  .field-highlight { background: var(--warn-bg); color: var(--warn-text); border-radius: 3px; padding: 0 3px; cursor: pointer; }
+  .field-filled { background: var(--success-bg); color: var(--success-text); border-radius: 3px; padding: 0 3px; transition: background .5s; }
+
+  .toolbar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; font-size: 13px; border-radius: var(--radius); border: 0.5px solid var(--border2); background: var(--bg); color: var(--text); cursor: pointer; font-family: inherit; transition: all .15s; }
+  .btn:hover { background: var(--bg2); }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+  .btn-primary:hover { background: var(--info-border); }
+
+  .status-bar { font-size: 12px; color: var(--text2); display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success-bg); flex-shrink: 0; border: 1px solid var(--success-text); }
+  .dot.warn { background: var(--warn-bg); border-color: var(--warn-text); }
+
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 0.5px solid var(--border); }
+
+  .loading { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text2); padding: 2rem 0; }
+  .spinner { width: 18px; height: 18px; border: 2px solid var(--border2); border-top-color: var(--text2); border-radius: 50%; animation: spin .7s linear infinite; flex-shrink: 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .empty-state { text-align: center; padding: 3rem 0; color: var(--text2); font-size: 14px; }
+  .empty-state i { font-size: 32px; display: block; margin-bottom: 10px; opacity: .5; }
+
+  .hist-list { display: flex; flex-direction: column; gap: 10px; }
+  .hist-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px; display: flex; align-items: flex-start; gap: 12px; }
+  .hist-avatar { width: 38px; height: 38px; border-radius: var(--radius); background: var(--info-bg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .hist-avatar i { font-size: 20px; color: var(--info-text); }
+  .hist-info { flex: 1; min-width: 0; }
+  .hist-title { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hist-meta { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .hist-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: var(--radius-lg); font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 999; white-space: nowrap; }
+  .toast.show { opacity: 1; }
+
+  .api-notice { background: var(--warn-bg); border: 0.5px solid var(--warn-text); border-radius: var(--radius); padding: 10px 14px; font-size: 12px; color: var(--warn-text); margin-bottom: 16px; display: flex; gap: 8px; align-items: flex-start; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-icon"><i class="ti ti-scale"></i></div>
+  <div>
+    <div class="header-title">Юридические документы KZ</div>
+    <div class="header-sub">Автозаполнение шаблонов по законодательству Казахстана</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="api-notice">
+    <i class="ti ti-info-circle" style="font-size:16px;flex-shrink:0;margin-top:1px"></i>
+    <span>Для генерации документов нужен API-ключ Anthropic. Введите его один раз — он сохранится в браузере.
+    <a href="https://console.anthropic.com/settings/keys" target="_blank" style="color:inherit;text-decoration:underline">Получить ключ</a></span>
+  </div>
+
+  <div class="card" id="apiKeyCard">
+    <div class="section-label">API-ключ Anthropic</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="field" style="flex:1;margin:0">
+        <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-..." style="font-family:monospace">
+      </div>
+      <button class="btn btn-primary" onclick="saveApiKey()"><i class="ti ti-check"></i> Сохранить</button>
+    </div>
+    <div id="apiKeyStatus" style="font-size:12px;color:var(--text2);margin-top:8px"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('generator')"><i class="ti ti-file-plus"></i> Новый документ</button>
+    <button class="tab" onclick="switchTab('history')"><i class="ti ti-history"></i> История</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-generator">
+    <div class="steps" id="steps">
+      <div class="step active" id="s1"><div class="step-num">1</div><span>Данные</span></div>
+      <span class="step-sep">›</span>
+      <div class="step" id="s2"><div class="step-num">2</div><span>Тип</span></div>
+      <span class="step-sep">›</span>
+      <div class="step" id="s3"><div class="step-num">3</div><span>Шаблон</span></div>
+      <span class="step-sep">›</span>
+      <div class="step" id="s4"><div class="step-num">4</div><span>Документ</span></div>
+    </div>
+
+    <div class="card">
+      <div class="panel active" id="panel1">
+        <p class="section-label">Данные заявителя</p>
+        <div class="field-grid">
+          <div class="field"><label>Фамилия</label><input type="text" id="lastName" placeholder="Иванов"></div>
+          <div class="field"><label>Имя</label><input type="text" id="firstName" placeholder="Иван"></div>
+          <div class="field"><label>Отчество</label><input type="text" id="middleName" placeholder="Иванович"></div>
+          <div class="field"><label>ИИН</label><input type="text" id="iin" placeholder="000000000000" maxlength="12"></div>
+          <div class="field"><label>Дата рождения</label><input type="date" id="dob"></div>
+          <div class="field"><label>Телефон</label><input type="text" id="phone" placeholder="+7 (___) ___-__-__"></div>
+        </div>
+        <div class="field-grid full">
+          <div class="field"><label>Адрес проживания</label><input type="text" id="address" placeholder="г. Астана, ул. …, д. …, кв. …"></div>
+        </div>
+        <p class="section-label" style="margin-top:1rem">Ответчик / получатель (если применимо)</p>
+        <div class="field-grid">
+          <div class="field"><label>Наименование / ФИО</label><input type="text" id="respName" placeholder="ТОО «Название»"></div>
+          <div class="field"><label>БИН / ИИН</label><input type="text" id="respBin" placeholder="000000000000"></div>
+        </div>
+        <div class="nav-row">
+          <span></span>
+          <button class="btn btn-primary" onclick="goStep(2)">Далее <i class="ti ti-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel2">
+        <p class="section-label">Тип документа</p>
+        <div class="doc-types">
+          <div class="doc-type" onclick="selectDocType(this,'Исковое заявление')">
+            <div class="doc-type-icon"><i class="ti ti-gavel"></i></div>
+            <div class="doc-type-title">Исковое заявление</div>
+            <div class="doc-type-sub">В суд общей юрисдикции</div>
+          </div>
+          <div class="doc-type" onclick="selectDocType(this,'Жалоба / апелляция')">
+            <div class="doc-type-icon"><i class="ti ti-alert-triangle"></i></div>
+            <div class="doc-type-title">Жалоба / апелляция</div>
+            <div class="doc-type-sub">Обжалование решений</div>
+          </div>
+          <div class="doc-type" onclick="selectDocType(this,'Заявление в госорган')">
+            <div class="doc-type-icon"><i class="ti ti-building"></i></div>
+            <div class="doc-type-title">Заявление в госорган</div>
+            <div class="doc-type-sub">Акимат, МВД, ЦОН и др.</div>
+          </div>
+          <div class="doc-type" onclick="selectDocType(this,'Договор / соглашение')">
+            <div class="doc-type-icon"><i class="ti ti-file-text"></i></div>
+            <div class="doc-type-title">Договор / соглашение</div>
+            <div class="doc-type-sub">Типовые формы</div>
+          </div>
+        </div>
+        <div class="field-grid full">
+          <div class="field"><label>Уточните суть (необязательно)</label>
+            <textarea id="docContext" placeholder="Напр.: взыскание долга по договору займа, обжалование штрафа ДТП, регистрация ИП..."></textarea>
+          </div>
+        </div>
+        <div class="nav-row">
+          <button class="btn" onclick="goStep(1)"><i class="ti ti-arrow-left"></i> Назад</button>
+          <button class="btn btn-primary" onclick="searchTemplates()">Найти шаблоны <i class="ti ti-search"></i></button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel3">
+        <p class="section-label">Подходящие шаблоны</p>
+        <div id="templateResults"></div>
+        <div class="nav-row">
+          <button class="btn" onclick="goStep(2)"><i class="ti ti-arrow-left"></i> Назад</button>
+          <button class="btn btn-primary" onclick="generateDoc()">Заполнить шаблон <i class="ti ti-wand"></i></button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel4">
+        <div class="toolbar">
+          <button class="btn btn-primary" onclick="saveAsWord()"><i class="ti ti-file-word"></i> Скачать Word</button>
+          <button class="btn" onclick="printDoc()"><i class="ti ti-printer"></i> Печать</button>
+          <button class="btn" onclick="copyDoc()"><i class="ti ti-copy"></i> Копировать</button>
+          <button class="btn" onclick="saveToHistory()"><i class="ti ti-device-floppy"></i> В историю</button>
+          <button class="btn" onclick="goStep(1);resetForm()"><i class="ti ti-refresh"></i> Новый</button>
+        </div>
+        <div class="doc-editor" id="docEditor" contenteditable="true"></div>
+        <div class="status-bar">
+          <div class="dot" id="statusDot"></div>
+          <span id="statusText">Документ готов к редактированию</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-history">
+    <div id="historyList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script>
+let currentStep = 1, selectedDocType = '', selectedTemplate = null, currentDocTitle = '';
+
+function getApiKey() { return localStorage.getItem('anthropic_api_key') || ''; }
+function saveApiKey() {
+  const k = document.getElementById('apiKeyInput').value.trim();
+  if (!k.startsWith('sk-')) { showToast('Ключ должен начинаться с sk-ant-...'); return; }
+  localStorage.setItem('anthropic_api_key', k);
+  document.getElementById('apiKeyStatus').textContent = '✓ Ключ сохранён';
+  document.getElementById('apiKeyInput').value = '';
+  showToast('API-ключ сохранён');
+}
+
+window.addEventListener('load', () => {
+  const k = getApiKey();
+  if (k) {
+    document.getElementById('apiKeyStatus').textContent = '✓ Ключ уже сохранён';
+    document.getElementById('apiKeyInput').placeholder = 'sk-ant-••••••••••••';
+  }
+});
+
+function switchTab(t) {
+  document.querySelectorAll('.tab').forEach((el,i) => el.classList.toggle('active', (t==='generator'&&i===0)||(t==='history'&&i===1)));
+  document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + t).classList.add('active');
+  if (t === 'history') renderHistory();
+}
+
+function goStep(n) {
+  document.getElementById('panel' + currentStep).classList.remove('active');
+  const sOld = document.getElementById('s' + currentStep);
+  sOld.classList.remove('active');
+  if (n > currentStep) sOld.classList.add('done');
+  currentStep = n;
+  document.getElementById('panel' + n).classList.add('active');
+  const sNew = document.getElementById('s' + n);
+  sNew.classList.remove('done');
+  sNew.classList.add('active');
+}
+
+function selectDocType(el, type) {
+  document.querySelectorAll('.doc-type').forEach(d => d.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedDocType = type;
+}
+
+function getClientData() {
+  return {
+    lastName: document.getElementById('lastName').value.trim(),
+    firstName: document.getElementById('firstName').value.trim(),
+    middleName: document.getElementById('middleName').value.trim(),
+    iin: document.getElementById('iin').value.trim(),
+    dob: document.getElementById('dob').value,
+    phone: document.getElementById('phone').value.trim(),
+    address: document.getElementById('address').value.trim(),
+    respName: document.getElementById('respName').value.trim(),
+    respBin: document.getElementById('respBin').value.trim(),
+  };
+}
+
+async function callClaude(prompt, maxTokens = 1000) {
+  const key = getApiKey();
+  if (!key) { showToast('Сначала введите API-ключ'); throw new Error('No API key'); }
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: maxTokens, messages: [{ role: 'user', content: prompt }] })
+  });
+  if (!r.ok) { const e = await r.json(); throw new Error(e.error?.message || 'API error'); }
+  const data = await r.json();
+  return data.content.map(b => b.text || '').join('');
+}
+
+async function searchTemplates() {
+  if (!selectedDocType) { alert('Выберите тип документа'); return; }
+  goStep(3);
+  const ctx = document.getElementById('docContext').value.trim();
+  const container = document.getElementById('templateResults');
+  container.innerHTML = '<div class="loading"><div class="spinner"></div>Ищу шаблоны по законодательству КЗ...</div>';
+  const prompt = `Ты — юридический ассистент по законодательству Казахстана.
+Пользователь ищет шаблон: "${selectedDocType}". Уточнение: "${ctx || 'не указано'}".
+Верни ровно 3 шаблона строго в JSON-массиве (без markdown):
+[{"title":"...","law":"статья/закон РК","source":"egov.kz или adilet.zan.kz","desc":"одно предложение — когда применяется"}]`;
+  try {
+    const text = await callClaude(prompt, 800);
+    let templates;
+    try { templates = JSON.parse(text.replace(/```json|```/g, '').trim()); }
+    catch(e) { const m = text.match(/\[[\s\S]*\]/); templates = m ? JSON.parse(m[0]) : []; }
+    renderTemplates(templates);
+  } catch(e) {
+    container.innerHTML = `<div class="empty-state"><i class="ti ti-alert-circle"></i>${e.message || 'Ошибка соединения. Проверьте API-ключ.'}</div>`;
+  }
+}
+
+function renderTemplates(templates) {
+  const container = document.getElementById('templateResults');
+  if (!templates.length) { container.innerHTML = '<div class="empty-state">Шаблоны не найдены. Уточните запрос.</div>'; return; }
+  container.innerHTML = '';
+  templates.forEach((t, i) => {
+    const card = document.createElement('div');
+    card.className = 'result-card';
+    card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px"><div class="result-title">${t.title}</div><span class="badge">${t.source}</span></div><div class="result-meta"><i class="ti ti-book" style="font-size:13px;vertical-align:-1px;margin-right:3px"></i>${t.law}</div><div style="font-size:12px;color:var(--text2);margin-top:4px">${t.desc}</div>`;
+    card.onclick = () => { document.querySelectorAll('.result-card').forEach(c => c.classList.remove('selected')); card.classList.add('selected'); selectedTemplate = t; };
+    if (i === 0) card.click();
+    container.appendChild(card);
+  });
+}
+
+async function generateDoc() {
+  if (!selectedTemplate) { alert('Выберите шаблон'); return; }
+  goStep(4);
+  const editor = document.getElementById('docEditor');
+  editor.innerHTML = '<div class="loading"><div class="spinner"></div>Формирую документ...</div>';
+  const d = getClientData();
+  const fio = [d.lastName, d.firstName, d.middleName].filter(Boolean).join(' ') || '[ФИО не указано]';
+  const ctx = document.getElementById('docContext').value.trim();
+  currentDocTitle = selectedTemplate.title;
+  const prompt = `Ты — юридический ассистент по законодательству Казахстана.
+Составь "${selectedTemplate.title}" на русском языке. Основание: ${selectedTemplate.law}.
+Данные заявителя: ФИО: ${fio}, ИИН: ${d.iin || '[ИИН]'}, Адрес: ${d.address || '[адрес]'}, Телефон: ${d.phone || '[телефон]'}, Дата рождения: ${d.dob || '[дата рождения]'}.
+Ответчик/получатель: ${d.respName || '[не указано]'}${d.respBin ? ', БИН/ИИН: ' + d.respBin : ''}.
+Суть: ${ctx || 'не указана — незаполненные поля оформляй как [ПОЛЕ: описание]'}.
+Правила: стандартная структура КЗ (шапка справа, название по центру), ссылки на статьи законов РК, незаполненные поля как [ПОЛЕ: описание], дата: ${new Date().toLocaleDateString('ru-KZ', { day: 'numeric', month: 'long', year: 'numeric' })}. Только текст документа.`;
+  try {
+    const text = await callClaude(prompt, 1400);
+    renderDoc(text);
+  } catch(e) {
+    editor.innerHTML = `<div style="color:var(--warn-text);padding:1rem">${e.message || 'Ошибка генерации. Попробуйте ещё раз.'}</div>`;
+  }
+}
+
+function renderDoc(text) {
+  const editor = document.getElementById('docEditor');
+  const escaped = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\[ПОЛЕ: ([^\]]+)\]/g, '<span class="field-highlight" data-field="$1" title="Нажмите для заполнения">[$1]</span>');
+  editor.innerHTML = escaped;
+  editor.querySelectorAll('.field-highlight').forEach(el => {
+    el.onclick = () => {
+      const val = prompt(`Заполните: ${el.dataset.field}`);
+      if (val !== null && val.trim()) {
+        el.textContent = val.trim();
+        el.className = 'field-filled';
+        el.removeAttribute('data-field');
+        setTimeout(() => { el.style.background = ''; el.style.color = ''; }, 1500);
+        updateStatus();
+      }
+    };
+  });
+  updateStatus();
+}
+
+function updateStatus() {
+  const unfilled = document.getElementById('docEditor').querySelectorAll('.field-highlight').length;
+  document.getElementById('statusDot').className = 'dot' + (unfilled > 0 ? ' warn' : '');
+  document.getElementById('statusText').textContent = unfilled > 0
+    ? `Осталось заполнить: ${unfilled} ${unfilled===1?'поле':'полей'} (нажмите на жёлтые)`
+    : 'Документ готов к печати и сохранению';
+}
+
+function getDocText() { return document.getElementById('docEditor').innerText; }
+
+async function saveAsWord() {
+  const text = getDocText();
+  if (!text.trim() || text.includes('Формирую документ')) { showToast('Документ ещё не готов'); return; }
+  try {
+    const { Document, Packer, Paragraph, TextRun, AlignmentType } = docx;
+    const lines = text.split('\n');
+    const paras = lines.map(line => {
+      const t = line.trim();
+      const isCentered = t === t.toUpperCase() && t.length > 3 && t.length < 80 && /[А-ЯЁ]/.test(t);
+      const isRight = /^(В |Суд|Акимат|Председателю|Директору|Начальнику)/.test(t);
+      return new Paragraph({
+        alignment: isCentered ? AlignmentType.CENTER : isRight ? AlignmentType.RIGHT : AlignmentType.JUSTIFIED,
+        spacing: { after: 100 },
+        children: [new TextRun({ text: line, size: 28, font: 'Times New Roman' })]
+      });
+    });
+    const doc = new Document({ sections: [{ properties: { page: { margin: { top: 1134, right: 850, bottom: 1134, left: 1701 } } }, children: paras }] });
+    const blob = await Packer.toBlob(doc);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = (currentDocTitle || 'документ').replace(/[^а-яёА-ЯЁa-zA-Z0-9 ]/g, '_') + '.docx';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Word-файл скачан');
+  } catch(e) { showToast('Ошибка: ' + e.message); }
+}
+
+function printDoc() {
+  const content = getDocText();
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>${currentDocTitle||'Документ'}</title><style>body{font-family:'Times New Roman',serif;font-size:14pt;line-height:1.8;margin:20mm 25mm 20mm 30mm}pre{white-space:pre-wrap;font-family:inherit;font-size:inherit}@media print{body{margin:20mm 25mm 20mm 30mm}}</style></head><body><pre>${content.replace(/</g,'&lt;')}</pre></body></html>`);
+  w.document.close(); w.print();
+}
+
+function copyDoc() {
+  navigator.clipboard.writeText(getDocText()).then(() => showToast('Скопировано в буфер обмена'));
+}
+
+function saveToHistory() {
+  const text = getDocText();
+  if (!text.trim() || text.includes('Формирую')) { showToast('Документ ещё не готов'); return; }
+  const d = getClientData();
+  const fio = [d.lastName, d.firstName, d.middleName].filter(Boolean).join(' ') || 'Не указано';
+  const history = getHistory();
+  history.unshift({ id: Date.now(), title: currentDocTitle || 'Документ', type: selectedDocType, fio, date: new Date().toLocaleDateString('ru-KZ', { day: 'numeric', month: 'long', year: 'numeric' }), text });
+  if (history.length > 50) history.splice(50);
+  try { localStorage.setItem('legalDocs_kz', JSON.stringify(history)); } catch(e) {}
+  showToast('Сохранено в историю');
+}
+
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem('legalDocs_kz') || '[]'); } catch(e) { return []; }
+}
+
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  const history = getHistory();
+  if (!history.length) {
+    list.innerHTML = '<div class="empty-state"><i class="ti ti-history"></i>История пуста. Сохраните документ на шаге 4.</div>';
+    return;
+  }
+  list.innerHTML = '<div class="hist-list">' + history.map(e => `
+    <div class="hist-card">
+      <div class="hist-avatar"><i class="ti ti-file-text"></i></div>
+      <div class="hist-info">
+        <div class="hist-title">${e.title}</div>
+        <div class="hist-meta">${e.fio} · ${e.type} · ${e.date}</div>
+      </div>
+      <div class="hist-actions">
+        <button class="btn" onclick="loadFromHistory(${e.id})" title="Открыть"><i class="ti ti-eye"></i></button>
+        <button class="btn" onclick="downloadHist(${e.id})" title="Word"><i class="ti ti-file-word"></i></button>
+        <button class="btn" onclick="deleteHist(${e.id})" title="Удалить"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>`).join('') + '</div>';
+}
+
+function loadFromHistory(id) {
+  const entry = getHistory().find(e => e.id === id);
+  if (!entry) return;
+  currentDocTitle = entry.title; selectedDocType = entry.type;
+  switchTab('generator');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active', 'done'));
+  ['s1','s2','s3'].forEach(s => document.getElementById(s).classList.add('done'));
+  document.getElementById('s4').classList.add('active');
+  document.getElementById('panel4').classList.add('active');
+  currentStep = 4;
+  renderDoc(entry.text);
+  showToast('Документ загружен из истории');
+}
+
+async function downloadHist(id) {
+  const entry = getHistory().find(e => e.id === id);
+  if (!entry) return;
+  const prev = currentDocTitle; currentDocTitle = entry.title;
+  const editor = document.getElementById('docEditor');
+  const prevHtml = editor.innerHTML;
+  editor.innerText = entry.text;
+  await saveAsWord();
+  editor.innerHTML = prevHtml; currentDocTitle = prev;
+}
+
+function deleteHist(id) {
+  if (!confirm('Удалить документ из истории?')) return;
+  let h = getHistory().filter(e => e.id !== id);
+  try { localStorage.setItem('legalDocs_kz', JSON.stringify(h)); } catch(e) {}
+  renderHistory(); showToast('Удалено');
+}
+
+function resetForm() {
+  ['lastName','firstName','middleName','iin','dob','phone','address','respName','respBin','docContext'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+  document.querySelectorAll('.doc-type').forEach(d => d.classList.remove('selected'));
+  document.querySelectorAll('.step').forEach((s,i) => { s.classList.remove('active','done'); if(i===0) s.classList.add('active'); });
+  selectedDocType = ''; selectedTemplate = null; currentDocTitle = '';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
